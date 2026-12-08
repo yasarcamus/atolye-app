@@ -29,18 +29,30 @@
 
 ## 4. Firebase Config'i Güncelleme
 
-`src/lib/firebase.ts` dosyasını açın ve aşağıdaki değerleri Firebase Console'dan aldığınız değerlerle değiştirin:
+Firebase değerleri artık koda yazılmaz; ortam değişkenlerinden okunur (`src/lib/firebase.ts` içinde `import.meta.env.VITE_FIREBASE_*`).
 
-\`\`\`typescript
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",              // Firebase Console'dan alın
-  authDomain: "YOUR_AUTH_DOMAIN",      // Örn: "atolye-app.firebaseapp.com"
-  projectId: "YOUR_PROJECT_ID",        // Örn: "atolye-app"
-  storageBucket: "YOUR_STORAGE_BUCKET", // Örn: "atolye-app.appspot.com"
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-\`\`\`
+1. Repo kökündeki `.env.example` dosyasını `.env.local` adıyla kopyalayın:
+
+```bash
+cp .env.example .env.local
+```
+
+2. `.env.local` dosyasını açın ve Firebase Console'dan (Project settings → Your apps) aldığınız değerlerle doldurun:
+
+```
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=       # Örn: atolye-app.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=        # Örn: atolye-app
+VITE_FIREBASE_STORAGE_BUCKET=    # Örn: atolye-app.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+3. Geliştirme sunucusunu yeniden başlatın (`npm run dev`). `.env.local` git'e eklenmez, paylaşmayın.
+
+### Netlify
+
+Canlıda da aynı altı değişkenin tanımlanması gerekir: Netlify'da **Site settings → Environment variables** bölümüne yukarıdaki altı `VITE_FIREBASE_*` değişkenini ekleyin, ardından siteyi yeniden deploy edin. Vite değişkenleri derleme sırasında koda gömüldüğü için değişkenleri ekledikten sonra yeni bir build şarttır.
 
 ## 5. Test Etme
 
